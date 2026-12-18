@@ -1,0 +1,222 @@
+{
+  "horizon": 1,
+  "n_checks": 43,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "one row per hour, sorted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "train < validation < test (disjoint, chronological)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "splits cover every cleaned row exactly once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "target of row tau is traffic_volume(tau) = volume at t + H",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "target column is not among the model inputs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lag_24 == y(tau - 24 h) = y(t - 23 h), k >= H",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lag_168 == y(tau - 168 h) = y(t - 167 h), k >= H",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lag_336 == y(tau - 336 h) = y(t - 335 h), k >= H",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lag_1 == y(tau - 1 h) = y(t - 0 h), k >= H",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lag_2 == y(tau - 2 h) = y(t - 1 h), k >= H",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lag_3 == y(tau - 3 h) = y(t - 2 h), k >= H",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lag_week_mean4 == mean of y(tau - 168w), w = 1..4 (missing weeks skipped)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "roll_mean_3 == mean of y over [t-2, t] (target hour excluded)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "roll_mean_6 == mean of y over [t-5, t] (target hour excluded)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "roll_mean_12 == mean of y over [t-11, t] (target hour excluded)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "roll_mean_24 == mean of y over [t-23, t] (target hour excluded)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "temp_origin == temp observed at t = tau - 1 h",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "rain_origin == rain_1h observed at t = tau - 1 h",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "snow_origin == snow_1h observed at t = tau - 1 h",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "clouds_origin == clouds_all observed at t = tau - 1 h",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "weather_origin == weather_main observed at t = tau - 1 h",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "features of every forecast issued before T unchanged when all data >= T is altered",
+      "passed": true,
+      "detail": "T = 2018-05-26 23:00:00, rows checked = 37,532, changed columns = []"
+    },
+    {
+      "check": "Baseline: persistence unchanged under the same perturbation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Baseline: same hour last week unchanged under the same perturbation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Baseline: last week + deviation unchanged under the same perturbation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "perturbation does affect forecasts issued after T (sanity)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "persistence == y(t)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "same hour last week == y(tau - 168)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "last week + deviation == y(tau-168) + y(t) - y(t-168)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "baseline coverage on test reported",
+      "passed": true,
+      "detail": "persistence 99.8%, same hour last week 99.7%, last week + deviation 99.3%, seasonal profile 100.0%"
+    },
+    {
+      "check": "Linear Regression/cat: encoder categories come from training data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Linear Regression/num: imputer medians = training medians",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Linear Regression/num: scaler fitted on imputed TRAINING data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Random Forest/cat: encoder categories come from training data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "HistGradientBoosting/cat: encoder categories come from training data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "SVR (RBF)/cyc: scaler means = training means",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "SVR (RBF)/cat: encoder categories come from training data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "SVR (RBF)/num: imputer medians = training medians",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "SVR (RBF)/num: scaler fitted on imputed TRAINING data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no automatic feature selection step in any pipeline",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hyper-parameter search used only the training window",
+      "passed": true,
+      "detail": "rows used = [28402], train = 28402"
+    },
+    {
+      "check": "recorded split matches the code's split",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "strongest baseline = lowest VALIDATION MAE among baselines",
+      "passed": true,
+      "detail": "Baseline: last week + deviation"
+    }
+  ]
+}

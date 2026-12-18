@@ -1,0 +1,61 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "sklearn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "logical_cpus": 8,
+    "ram_gb": 8.1
+  },
+  "best_model": "HistGradientBoosting",
+  "strongest_baseline_validation": "Baseline: last week + deviation",
+  "coverage_on_test": {
+    "Baseline: persistence": 0.9981928700509282,
+    "Baseline: same hour last week": 0.9968785937243305,
+    "Baseline: last week + deviation": 0.9931000492853622,
+    "Baseline: seasonal profile": 1.0,
+    "common": 0.9931000492853622
+  },
+  "n_test": 6087,
+  "n_test_common": 6045,
+  "horizon_hours": 1,
+  "features_full": [
+    "hour",
+    "day_of_week",
+    "month",
+    "day",
+    "is_weekend",
+    "is_holiday",
+    "is_peak",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "hour_daytype",
+    "lag_24",
+    "lag_168",
+    "lag_336",
+    "lag_week_mean4",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "roll_mean_3",
+    "roll_mean_6",
+    "roll_mean_12",
+    "roll_mean_24",
+    "temp_origin",
+    "rain_origin",
+    "snow_origin",
+    "clouds_origin",
+    "weather_origin"
+  ],
+  "high_low_thresholds": [
+    1211.0,
+    4943.0
+  ],
+  "runtime_s": 936.7932437170002
+}

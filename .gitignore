@@ -1,0 +1,16 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dataset (download with `python scripts/download_data.py`)
+data/raw/
+
+# Large fitted model artefacts (regenerate with scripts/run_all.py)
+outputs/models/
+
+*.~lock*
+
+# Local run log (contains absolute local paths)
+outputs/run_log.txt
