@@ -8,6 +8,10 @@
  Ravan Khidirov 
  Ravan Aliyev 
 
+ Video: https://youtu.be/OPN0-zCyT2Y
+ Report: traffic-flow-prediction/repot/ECE6210_Final_Abdullayev_Khidirov_Aliyev.pdf
+ Presentation: traffic-flow-prediction/presentation/ECE6210_Final_Presentation.pdf
+
 **One-hour-ahead forecasting** of hourly freeway traffic volume (westbound I-94, Minneapolis–St Paul).
 At hour *t* we predict the volume at *t + 1 h* using only information available at *t*. Four ML models
 are compared against four simple forecasting baselines on the most recent, unseen data, under a strictly
@@ -98,15 +102,14 @@ pip install -r requirements.txt
 ## Reproducing everything (run from the repository root, venv activated)
 
 ```bash
-python scripts/download_data.py        # 1. UCI CSV -> data/raw/ (run_all.py also downloads it if missing)
-python scripts/run_all.py              # 2. full experiment incl. tuning -> outputs/{results,figures,models}
-python scripts/verify_no_leakage.py    # 3. 43 leakage checks (needs step 2's outputs)
-python scripts/build_notebook.py       # 4. execute notebooks/exploratory_analysis.ipynb
+python scripts/download_data.py        
+python scripts/run_all.py              
+python scripts/verify_no_leakage.py   
+python scripts/build_notebook.py       
 ```
 
 These steps were run in a fresh virtual environment on a fresh copy of the repository and took about
-19 minutes in total (step 2: ~17 min; step 3: ~1.5 min; the others take seconds). Peak memory was 2.2 GB
-(step 2).
+19 minutes in total.
 
 * `python scripts/run_all.py --reuse-tuning` skips the ~8-minute hyper-parameter search and reuses
   `outputs/results/tuning.json`.
